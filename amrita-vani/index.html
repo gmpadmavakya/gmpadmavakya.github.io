@@ -81,6 +81,14 @@ nav.top .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10
 .lang-pick svg { width: 16px; height: 16px; flex: none }
 .lang-pick select { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: .85rem; padding: 6px 4px; max-width: 9.5rem; cursor: pointer }
 .bi { display: grid; gap: 14px }
+.tr.soon { font-style: normal; color: var(--muted); font-family: var(--sans); font-size: .9rem; white-space: normal; display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.tr.soon .lab { flex-basis: 100%; margin: 0 }
+.bi-daily .daily.tr.soon { font-size: .95rem; max-width: none }
+.daily.tr.soon::before { content: none }
+.req-tr { border: 1px solid var(--ctl); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .8rem; cursor: pointer }
+.req-tr:hover { background: var(--raised) }
+.req-tr:disabled { cursor: default; color: var(--muted) }
+.req-tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 .bi .lab { display: block; font-family: var(--sans); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px }
 .bi .tr, .daily.tr { border-left: 3px solid var(--accent-soft); padding-left: 14px }
 .bi-daily.on { display: grid; gap: 18px }
@@ -516,8 +524,10 @@ const LANGS = { te: ['తెలుగు', 'Telugu'], ru: ['Русский', 'Ru
 let lang = store.get('av-lang', ''), L = null, lLoading = null;
 function loadLangs() { if (L) return Promise.resolve(L); if (!lLoading) lLoading = fetch('langs.json').then(r => r.json()).then(d => (L = d)).catch(() => (L = {})); return lLoading; }
 function trOf(q) { return lang && L && q.lg && q.lg.includes(lang) ? (L[q.id] || {})[lang] : ''; }
+const soonHtml = (q) => `<span class="lab">${LANGS[lang][0]}</span><span class="soon-t">${LANGS[lang][1]} coming soon</span> <button type="button" class="req-tr" data-req-tr="${q.id}">Request translation</button>`;
 function bi(q, enHtml, cls) {
   const t = trOf(q);
+  if (!t && lang && L) return `<div class="bi"><p class="${cls}"><span class="lab">English</span>${enHtml}</p><p class="${cls} tr soon">${soonHtml(q)}</p></div>`;
   if (!t) return `<p class="${cls}">${enHtml}</p>`;
   return `<div class="bi"><p class="${cls}"><span class="lab">English</span>${enHtml}</p><p class="${cls} tr" lang="${lang}"><span class="lab">${LANGS[lang][0]}</span>${esc(t)}</p></div>`;
 }
@@ -578,8 +588,11 @@ function setDaily(q, label) {
   daily = q;
   $('daily').textContent = q.t;
   const t = trOf(q);
-  $('dailyTr').hidden = !t; $('dailyTr').textContent = t || ''; $('dailyTr').lang = t ? lang : '';
-  $('dailyWrap').classList.toggle('on', !!t);
+  const soon = !t && lang && L;
+  $('dailyTr').hidden = !t && !soon; $('dailyTr').classList.toggle('soon', !!soon);
+  if (soon) $('dailyTr').innerHTML = soonHtml(q); else $('dailyTr').textContent = t || '';
+  $('dailyTr').lang = t ? lang : '';
+  $('dailyWrap').classList.toggle('on', !!(t || soon));
   $('todayLabel').textContent = label;
   paintDailySave();
 }
@@ -608,7 +621,9 @@ function renderList(reset) {
     const ol = lang && $('onlyLang').checked;
     current = Q.filter(q => (!th || q.th.includes(th)) && (!nt || q._s.includes(nt)) && (!ol || (q.lg || []).includes(lang)));
     const by = { new: (a, b) => b.f.localeCompare(a.f), old: (a, b) => a.f.localeCompare(b.f), loved: (a, b) => b.n - a.n, short: (a, b) => a.t.length - b.t.length };
-    current.sort(by[s]); shown = 0; $('list').innerHTML = '';
+    current.sort(by[s]);
+    if (lang) { const has = q => (q.lg || []).includes(lang) ? 0 : 1; current.sort((a, b) => has(a) - has(b)); } // quotes in the chosen language first
+    shown = 0; $('list').innerHTML = '';
   }
   const next = current.slice(shown, shown + 30); shown += next.length;
   const old = $('moreBtn'); if (old) old.remove();
@@ -649,6 +664,13 @@ function shareIt(d) {
 function shareQuote(q) { if (q) shareIt({ title: 'Amrita Vani', text: `"${q.t}"\n- His Holiness Radhanath Swami`, url: base() + '#' + q.id }); }
 function shareClip(id) { const c = clipById[id]; if (c) shareIt({ title: c.t, text: `${c.t} - His Holiness Radhanath Swami (Amrita Droplets)\nhttps://www.youtube.com/watch?v=${id}`, url: base() + '#v=' + id }); }
 function sharePic(el) { shareIt({ title: 'Amrita Vani picture quote', text: `"${el.dataset.text}"\n- His Holiness Radhanath Swami`, url: base() + '#' + (el.dataset.q || 'pictures') }); }
+/* translation requests: kept on this device until a destination is chosen */
+function requestTr(id) {
+  const r = store.get('av-tr-req', []); const k = id + ':' + lang;
+  if (!r.includes(k)) { r.push(k); store.set('av-tr-req', r); }
+  document.querySelectorAll(`[data-req-tr="${id}"]`).forEach(b => { b.disabled = true; b.textContent = 'Requested'; });
+  toast(`Thank you. ${LANGS[lang][1]} requests will be collected soon.`);
+}
 function toggleSave(id) {
   saved.has(id) ? saved.delete(id) : saved.add(id); store.set('av-saved', [...saved]);
   const on = saved.has(id);
@@ -658,13 +680,14 @@ function toggleSave(id) {
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-save],[data-share],[data-share-clip],[data-share-pic],[data-copy-link],[data-theme-pick],#moreBtn');
+  const t = e.target.closest('[data-save],[data-share],[data-share-clip],[data-share-pic],[data-copy-link],[data-req-tr],[data-theme-pick],#moreBtn');
   if (!t) return;
   if (t.dataset.save) toggleSave(t.dataset.save);
   else if (t.dataset.share) shareQuote(byId[t.dataset.share]);
   else if (t.dataset.shareClip) shareClip(t.dataset.shareClip);
   else if (t.dataset.sharePic) sharePic(t);
   else if (t.dataset.copyLink) copy(base() + '#' + t.dataset.copyLink, 'Link copied');
+  else if (t.dataset.reqTr) requestTr(t.dataset.reqTr);
   else if (t.dataset.themePick) { $('themeSel').value = t.dataset.themePick; $('search').value = ''; renderList(true); location.hash = 'explore'; }
   else if (t.id === 'moreBtn') renderList(false);
 });
@@ -695,8 +718,8 @@ function mark(text, term) {
 }
 function thumb(c) {
   return `<button class="thumb" type="button" data-clip="${c.id}" aria-label="Play ${esc(c.t)}">
-    <span class="ph">${esc(c.t)}</span>
-    <img loading="lazy" alt="" src="${thumbUrl(c.id)}" onerror="this.remove()">
+    <span class="ph" hidden>${esc(c.t)}</span>
+    <img loading="lazy" alt="" src="${thumbUrl(c.id)}" onerror="this.previousElementSibling.hidden=false;this.remove()">
     <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="#fff" d="M3 1.8v12.4L13.5 8z"/></svg></span>
     ${KIND[c.k] ? `<span class="kind">${KIND[c.k]}</span>` : ''}</button>`;
 }
