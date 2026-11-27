@@ -18,6 +18,7 @@
 :root {
   --bg: #fff8ee; --surface: #fffdf9; --raised: #fdeedb; --ink: #2b1d0c; --muted: #6b5640; --line: #e6cfae; --ctl: #8f704c;
   --accent: #a0530a; --accent-ink: #ffffff; --heart: #d92d3a; --accent-soft: #fde9d2; --peacock: #2f7448;
+  --tr-bg: #eef6ef; --tr-line: #3f8a5a; --tr-lab: #276640; --en-lab: #9a4f08; --tr-band: rgba(255,255,255,.62);
   --band: linear-gradient(130deg, #ffe7c7 0%, #ffd9b0 40%, #fbe0e8 75%, #e3f1e4 100%); --band-ink: #2e1d0a; --band-muted: #6e5236;
   --band-btn: rgba(255,255,255,.72); --band-btn-line: #8f704c;
   --rule: linear-gradient(90deg, #f2b46b, #f3b8cc 55%, #9fd1ae);
@@ -29,6 +30,7 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #18110a; --surface: #21180f; --raised: #2d2114; --ink: #fff6ea; --muted: #d6c2a8; --line: #4a3824; --ctl: #97805f;
   --accent: #f6ad5f; --accent-ink: #2a1500; --heart: #ff6b74; --accent-soft: #43301a; --peacock: #8fd3a6;
+  --tr-bg: #1a2a1f; --tr-line: #6fbf8c; --tr-lab: #9edcb3; --en-lab: #f6ad5f; --tr-band: rgba(8,22,14,.42);
   --band: linear-gradient(130deg, #3d2a14 0%, #4a2f17 45%, #44283a 75%, #22382a 100%); --band-ink: #fff4e6; --band-muted: #d9bf9e;
   --band-btn: rgba(255,255,255,.14); --band-btn-line: rgba(255,255,255,.55);
   --rule: linear-gradient(90deg, #f6ad5f, #eaa3bf 55%, #8fd3a6);
@@ -37,6 +39,7 @@
 :root[data-theme="dark"] {
   --bg: #18110a; --surface: #21180f; --raised: #2d2114; --ink: #fff6ea; --muted: #d6c2a8; --line: #4a3824; --ctl: #97805f;
   --accent: #f6ad5f; --accent-ink: #2a1500; --heart: #ff6b74; --accent-soft: #43301a; --peacock: #8fd3a6;
+  --tr-bg: #1a2a1f; --tr-line: #6fbf8c; --tr-lab: #9edcb3; --en-lab: #f6ad5f; --tr-band: rgba(8,22,14,.42);
   --band: linear-gradient(130deg, #3d2a14 0%, #4a2f17 45%, #44283a 75%, #22382a 100%); --band-ink: #fff4e6; --band-muted: #d9bf9e;
   --band-btn: rgba(255,255,255,.14); --band-btn-line: rgba(255,255,255,.55);
   --rule: linear-gradient(90deg, #f6ad5f, #eaa3bf 55%, #8fd3a6);
@@ -85,6 +88,9 @@ nav.top .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10
 .tr.soon .lab { flex-basis: 100%; margin: 0 }
 .bi-daily .daily.tr.soon { font-size: .95rem; max-width: none }
 .daily.tr.soon::before { content: none }
+[hidden] { display: none !important }
+.daily.tr.soon { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 8px 10px; line-height: 1.4 }
+.daily.tr.soon .lab { flex-basis: 100% }
 .req-tr { border: 1px solid var(--ctl); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .8rem; cursor: pointer }
 .req-tr:hover { background: var(--raised) }
 .req-tr:disabled { cursor: default; color: var(--muted) }
@@ -97,6 +103,18 @@ nav.top .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10
 @media (min-width: 760px) { .bi, .bi-daily.on { grid-template-columns: 1fr 1fr; gap: 24px } .bi .tr, .daily.tr { border-left: 0; padding-left: 0 } .bi .tr { border-left: 1px solid var(--line); padding-left: 24px } .bi-daily.on .daily.tr { border-left: 1px solid var(--line); padding-left: 24px } }
 .list .bi { grid-template-columns: 1fr }
 .list .bi .tr { border-left: 3px solid var(--accent-soft); padding-left: 14px }
+/* English and translation: one pair, two voices */
+.bi { gap: 10px }
+.bi .lab { color: var(--en-lab); font-weight: 600 }
+.bi .lab::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin: 0 6px 1px 0; vertical-align: middle }
+.bi .tr, .list .bi .tr, .daily.tr, .bi-daily.on .daily.tr { background: var(--tr-bg); border: 0; border-left: 3px solid var(--tr-line); border-radius: 0 12px 12px 0; padding: 12px 16px 14px; font-size: .95em; color: var(--ink) }
+.bi .tr .lab, .daily.tr .lab { color: var(--tr-lab) }
+.bi-daily.on .daily.tr { background: var(--tr-band); align-self: start; font-size: clamp(1.1rem, .9vw + .9rem, 1.5rem) }
+.bi-daily .daily.tr.soon { font-size: .95rem }
+.daily.tr .lab { display: block; font-family: var(--sans); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; margin-bottom: 6px }
+@media (min-width: 760px) { .bi:not(.list .bi) { gap: 16px; align-items: start } .bi-daily.on { gap: 20px } }
+.tr.soon { color: var(--muted) }
+
 .cnt { font: inherit; color: var(--muted) }
 .links { display: flex; gap: 2px; flex-wrap: wrap }
 .links a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 8px; font-weight: 500; font-size: .92rem }
@@ -590,7 +608,7 @@ function setDaily(q, label) {
   const t = trOf(q);
   const soon = !t && lang && L;
   $('dailyTr').hidden = !t && !soon; $('dailyTr').classList.toggle('soon', !!soon);
-  if (soon) $('dailyTr').innerHTML = soonHtml(q); else $('dailyTr').textContent = t || '';
+  $('dailyTr').innerHTML = soon ? soonHtml(q) : t ? `<span class="lab">${LANGS[lang][0]}</span>${esc(t)}` : '';
   $('dailyTr').lang = t ? lang : '';
   $('dailyWrap').classList.toggle('on', !!(t || soon));
   $('todayLabel').textContent = label;
@@ -664,12 +682,9 @@ function shareIt(d) {
 function shareQuote(q) { if (q) shareIt({ title: 'Amrita Vani', text: `"${q.t}"\n- His Holiness Radhanath Swami`, url: base() + '#' + q.id }); }
 function shareClip(id) { const c = clipById[id]; if (c) shareIt({ title: c.t, text: `${c.t} - His Holiness Radhanath Swami (Amrita Droplets)\nhttps://www.youtube.com/watch?v=${id}`, url: base() + '#v=' + id }); }
 function sharePic(el) { shareIt({ title: 'Amrita Vani picture quote', text: `"${el.dataset.text}"\n- His Holiness Radhanath Swami`, url: base() + '#' + (el.dataset.q || 'pictures') }); }
-/* translation requests: kept on this device until a destination is chosen */
+/* translation requests: not wired yet; the destination is still being chosen */
 function requestTr(id) {
-  const r = store.get('av-tr-req', []); const k = id + ':' + lang;
-  if (!r.includes(k)) { r.push(k); store.set('av-tr-req', r); }
-  document.querySelectorAll(`[data-req-tr="${id}"]`).forEach(b => { b.disabled = true; b.textContent = 'Requested'; });
-  toast(`Thank you. ${LANGS[lang][1]} requests will be collected soon.`);
+  toast('Requests opening soon');
 }
 function toggleSave(id) {
   saved.has(id) ? saved.delete(id) : saved.add(id); store.set('av-saved', [...saved]);
