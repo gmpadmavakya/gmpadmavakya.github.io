@@ -148,7 +148,12 @@
       const rest = frac((ml - base * ML.cup) / ML.tbsp, [2]);
       return frac(base, [4]).txt + ' ' + plural(base, 'cup', 'cups') + (rest.val ? ' + ' + rest.txt + ' tbsp' : '');
     }
-    if (ml >= ML.tbsp * 0.95) return frac(ml / ML.tbsp, [2]).txt + ' tbsp';
+    if (ml >= ML.tbsp * 0.95) {
+      const t = ml / ML.tbsp, q = frac(t, [2]);
+      if (q.err * 3 <= 0.2) return q.txt + ' tbsp';
+      const w = Math.floor(t), r = frac((ml - w * ML.tbsp) / ML.tsp, [2, 4]);
+      return w + ' tbsp' + (r.val ? ' + ' + r.txt + ' tsp' : '');
+    }
     return frac(ml / ML.tsp, [2, 4, 8]).txt + ' tsp';
   }
   function num(v) {
