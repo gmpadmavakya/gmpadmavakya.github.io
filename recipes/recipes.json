@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "mumbai-eggless-pav",
+    "title": "Mumbai Eggless Pav",
+    "tagline": "Soft, fluffy, buttery ladi pav.",
+    "servings": 12,
+    "servingLabel": "pav",
+    "time": "About 3 hours (mostly rising)",
+    "tags": ["bread", "eggless", "baking"],
+    "ingredients": [
+      { "id": "flour", "name": "maida (all-purpose flour)", "short": "maida", "qty": 450, "unit": "g", "density": 0.53 },
+      { "id": "sugar", "name": "sugar", "short": "sugar", "qty": 35, "unit": "g", "density": 0.845 },
+      { "id": "salt", "name": "fine salt", "short": "salt", "qty": 9, "unit": "g", "density": 1.2 },
+      { "id": "yeast", "name": "instant yeast", "short": "instant yeast", "qty": 5, "unit": "g", "density": 0.65 },
+      { "id": "milk", "name": "whole milk, lukewarm", "short": "milk", "qty": 275, "unit": "ml" },
+      { "id": "butter", "name": "unsalted butter, softened (for dough)", "short": "softened butter", "qty": 55, "unit": "g", "density": 0.959 },
+      { "id": "wash", "name": "milk (for wash)", "short": "milk", "qty": 15, "unit": "ml" },
+      { "id": "brush", "name": "butter, melted (for brushing)", "short": "melted butter", "qty": 20, "unit": "g", "density": 0.959 }
+    ],
+    "steps": [
+      { "title": "Mix dough", "text": "Warm {i:milk} until it feels just warm on your wrist, not hot. Combine {i:flour}, {i:sugar} and {i:yeast}, then add the milk. Mix 3 minutes, rest 5 minutes, then add {i:salt}." },
+      { "title": "Knead", "text": "Add {i:butter} a little at a time. Knead 10 to 12 minutes in a mixer (15 to 18 by hand) until smooth and stretchy and it passes the windowpane test. The dough should be soft and slightly tacky; don't add extra flour.", "timer": 720 },
+      { "title": "First rise", "text": "Place in a lightly oiled bowl, turn once to coat, cover with greased cling wrap, and rise in a warm spot until doubled, about 1 hour.", "timer": 3600 },
+      { "title": "Divide and shape", "text": "Punch down gently. Divide into {n:12} pieces of about {w:65} each. Roll each into a tight smooth ball and place in a greased tray, almost touching." },
+      { "title": "Second proof", "text": "Cover loosely with greased cling wrap and proof until puffed and the balls touch each other, about 45 minutes.", "timer": 2700 },
+      { "title": "Preheat with water tray", "text": "Put an empty metal tray (not glass) on the bottom rack and preheat the oven to {t:180} with the tray inside." },
+      { "title": "Wash and bake with steam", "text": "Remove the wrap and brush the tops with {i:wash}. Put the pav on the middle rack, then pour {v:240} boiling water into the bottom tray and close the door fast. Use oven mitts and keep your face away from the steam. Bake 13 minutes.", "timer": 780 },
+      { "title": "Remove water tray", "text": "Carefully take out the water tray. Bake 5 more minutes, until the tops are light golden.", "timer": 300 },
+      { "title": "Butter and rest", "text": "Brush the hot pav generously with {i:brush}. Cover with a clean towel for 15 minutes so the crust stays soft. Cool fully, then store in a sealed bag.", "timer": 900 }
+    ],
+    "notes": [
+      "Windowpane test: stretch a walnut-sized piece of dough thin. If light shows through without tearing, it's ready; if it tears, knead 2 to 3 minutes more.",
+      "Too dense: proof longer. Too pale: bake 2 to 3 minutes more.",
+      "Crust too firm: brush with melted butter, wrap in a towel for 20 to 30 minutes, then seal in a bag."
+    ]
+  }
+]
