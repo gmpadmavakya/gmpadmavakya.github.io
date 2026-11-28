@@ -6,32 +6,257 @@
     "servings": 12,
     "servingLabel": "pav",
     "time": "About 3 hours (mostly rising)",
-    "tags": ["bread", "eggless", "baking"],
+    "tags": [
+      "bread",
+      "eggless",
+      "baking"
+    ],
     "ingredients": [
-      { "id": "flour", "name": "maida (all-purpose flour)", "short": "maida", "qty": 450, "unit": "g", "density": 0.53 },
-      { "id": "sugar", "name": "sugar", "short": "sugar", "qty": 35, "unit": "g", "density": 0.845 },
-      { "id": "salt", "name": "fine salt", "short": "salt", "qty": 9, "unit": "g", "density": 1.2 },
-      { "id": "yeast", "name": "instant yeast", "short": "instant yeast", "qty": 5, "unit": "g", "density": 0.65 },
-      { "id": "milk", "name": "whole milk, lukewarm", "short": "milk", "qty": 275, "unit": "ml" },
-      { "id": "butter", "name": "unsalted butter, softened (for dough)", "short": "softened butter", "qty": 55, "unit": "g", "density": 0.959 },
-      { "id": "wash", "name": "milk (for wash)", "short": "milk", "qty": 15, "unit": "ml" },
-      { "id": "brush", "name": "butter, melted (for brushing)", "short": "melted butter", "qty": 20, "unit": "g", "density": 0.959 }
+      {
+        "id": "flour",
+        "name": "maida (all-purpose flour)",
+        "short": "maida",
+        "qty": 450,
+        "unit": "g",
+        "density": 0.53
+      },
+      {
+        "id": "sugar",
+        "name": "sugar",
+        "short": "sugar",
+        "qty": 35,
+        "unit": "g",
+        "density": 0.845
+      },
+      {
+        "id": "salt",
+        "name": "fine salt",
+        "short": "salt",
+        "qty": 9,
+        "unit": "g",
+        "density": 1.2
+      },
+      {
+        "id": "yeast",
+        "name": "instant yeast",
+        "short": "instant yeast",
+        "qty": 5,
+        "unit": "g",
+        "density": 0.65
+      },
+      {
+        "id": "milk",
+        "name": "whole milk, lukewarm",
+        "short": "milk",
+        "qty": 275,
+        "unit": "ml"
+      },
+      {
+        "id": "butter",
+        "name": "unsalted butter, softened (for dough)",
+        "short": "softened butter",
+        "qty": 55,
+        "unit": "g",
+        "density": 0.959
+      },
+      {
+        "id": "wash",
+        "name": "milk (for wash)",
+        "short": "milk",
+        "qty": 15,
+        "unit": "ml"
+      },
+      {
+        "id": "brush",
+        "name": "butter, melted (for brushing)",
+        "short": "melted butter",
+        "qty": 20,
+        "unit": "g",
+        "density": 0.959
+      }
     ],
     "steps": [
-      { "title": "Mix dough", "text": "Warm {i:milk} until it feels just warm on your wrist, not hot. Combine {i:flour}, {i:sugar} and {i:yeast}, then add the milk. Mix 3 minutes, rest 5 minutes, then add {i:salt}." },
-      { "title": "Knead", "text": "Add {i:butter} a little at a time. Knead 10 to 12 minutes in a mixer (15 to 18 by hand) until smooth and stretchy and it passes the windowpane test. The dough should be soft and slightly tacky; don't add extra flour.", "timer": 720 },
-      { "title": "First rise", "text": "Place in a lightly oiled bowl, turn once to coat, cover with greased cling wrap, and rise in a warm spot until doubled, about 1 hour.", "timer": 3600 },
-      { "title": "Divide and shape", "text": "Punch down gently. Divide into {n:12} pieces of about {w:65} each. Roll each into a tight smooth ball and place in a greased tray, almost touching." },
-      { "title": "Second proof", "text": "Cover loosely with greased cling wrap and proof until puffed and the balls touch each other, about 45 minutes.", "timer": 2700 },
-      { "title": "Preheat with water tray", "text": "Put an empty metal tray (not glass) on the bottom rack and preheat the oven to {t:180} with the tray inside." },
-      { "title": "Wash and bake with steam", "text": "Remove the wrap and brush the tops with {i:wash}. Put the pav on the middle rack, then pour {v:240} boiling water into the bottom tray and close the door fast. Use oven mitts and keep your face away from the steam. Bake 13 minutes.", "timer": 780 },
-      { "title": "Remove water tray", "text": "Carefully take out the water tray. Bake 5 more minutes, until the tops are light golden.", "timer": 300 },
-      { "title": "Butter and rest", "text": "Brush the hot pav generously with {i:brush}. Cover with a clean towel for 15 minutes so the crust stays soft. Cool fully, then store in a sealed bag.", "timer": 900 }
+      {
+        "title": "Mix dough",
+        "text": "Warm {i:milk} until it feels just warm on your wrist, not hot. Combine {i:flour}, {i:sugar} and {i:yeast}, then add the milk. Mix 3 minutes, rest 5 minutes, then add {i:salt}."
+      },
+      {
+        "title": "Knead",
+        "text": "Add {i:butter} a little at a time. Knead 10 to 12 minutes in a mixer (15 to 18 by hand) until smooth and stretchy and it passes the windowpane test. The dough should be soft and slightly tacky; don't add extra flour.",
+        "timer": 720
+      },
+      {
+        "title": "First rise",
+        "text": "Place in a lightly oiled bowl, turn once to coat, cover with greased cling wrap, and rise in a warm spot until doubled, about 1 hour.",
+        "timer": 3600
+      },
+      {
+        "title": "Divide and shape",
+        "text": "Punch down gently. Divide into {n:12} pieces of about {w:65} each. Roll each into a tight smooth ball and place in a greased tray, almost touching."
+      },
+      {
+        "title": "Second proof",
+        "text": "Cover loosely with greased cling wrap and proof until puffed and the balls touch each other, about 45 minutes.",
+        "timer": 2700
+      },
+      {
+        "title": "Preheat with water tray",
+        "text": "Put an empty metal tray (not glass) on the bottom rack and preheat the oven to {t:180} with the tray inside."
+      },
+      {
+        "title": "Wash and bake with steam",
+        "text": "Remove the wrap and brush the tops with {i:wash}. Put the pav on the middle rack, then pour {v:240} boiling water into the bottom tray and close the door fast. Use oven mitts and keep your face away from the steam. Bake 13 minutes.",
+        "timer": 780
+      },
+      {
+        "title": "Remove water tray",
+        "text": "Carefully take out the water tray. Bake 5 more minutes, until the tops are light golden.",
+        "timer": 300
+      },
+      {
+        "title": "Butter and rest",
+        "text": "Brush the hot pav generously with {i:brush}. Cover with a clean towel for 15 minutes so the crust stays soft. Cool fully, then store in a sealed bag.",
+        "timer": 900
+      }
     ],
     "notes": [
       "Windowpane test: stretch a walnut-sized piece of dough thin. If light shows through without tearing, it's ready; if it tears, knead 2 to 3 minutes more.",
       "Too dense: proof longer. Too pale: bake 2 to 3 minutes more.",
       "Crust too firm: brush with melted butter, wrap in a towel for 20 to 30 minutes, then seal in a bag."
+    ]
+  },
+  {
+    "slug": "brown-butter-chocolate-chip-cookies",
+    "title": "Eggless Brown Butter Chocolate Chip Cookies",
+    "tagline": "Crisp edges, chewy centers, deep brown-butter flavor.",
+    "servings": 16,
+    "servingLabel": "cookies",
+    "time": "About 35 minutes",
+    "tags": [
+      "cookies",
+      "eggless",
+      "baking"
+    ],
+    "ingredients": [
+      {
+        "id": "flour",
+        "name": "all-purpose flour",
+        "short": "flour",
+        "qty": 200,
+        "unit": "g",
+        "density": 0.565
+      },
+      {
+        "id": "salt",
+        "name": "Himalayan pink salt, fine",
+        "short": "salt",
+        "qty": 2,
+        "unit": "g",
+        "density": 1.2
+      },
+      {
+        "id": "soda",
+        "name": "baking soda",
+        "short": "baking soda",
+        "qty": 3,
+        "unit": "g",
+        "density": 0.93
+      },
+      {
+        "id": "butter1",
+        "name": "unsalted butter, for browning",
+        "short": "butter",
+        "qty": 113,
+        "unit": "g",
+        "density": 0.959
+      },
+      {
+        "id": "butter2",
+        "name": "unsalted butter, cold, cut in small pieces",
+        "short": "cold butter pieces",
+        "qty": 84,
+        "unit": "g",
+        "density": 0.959
+      },
+      {
+        "id": "sugar",
+        "name": "dark brown sugar, packed",
+        "short": "dark brown sugar",
+        "qty": 150,
+        "unit": "g",
+        "density": 0.845
+      },
+      {
+        "id": "replacer",
+        "name": "Bob's Red Mill Egg Replacer",
+        "short": "egg replacer",
+        "qty": 20,
+        "unit": "g",
+        "density": 0.676
+      },
+      {
+        "id": "water",
+        "name": "water (for egg replacer)",
+        "short": "water",
+        "qty": 60,
+        "unit": "ml"
+      },
+      {
+        "id": "vanilla",
+        "name": "vanilla extract",
+        "short": "vanilla",
+        "qty": 10,
+        "unit": "ml"
+      },
+      {
+        "id": "choc",
+        "name": "chocolate, coarsely chopped",
+        "short": "chopped chocolate",
+        "qty": 170,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Prep",
+        "text": "Set racks in the upper and lower thirds of the oven and preheat to {t:190}. Line 2 baking sheets with parchment. Whisk {i:flour}, {i:salt} and {i:soda} in a bowl; set aside."
+      },
+      {
+        "title": "Mix egg replacer",
+        "text": "Whisk {i:replacer} with {i:water} until smooth. Let it thicken while you brown the butter.",
+        "timer": 60
+      },
+      {
+        "title": "Brown the butter",
+        "text": "Melt {i:butter1} in a large saucepan over medium heat, swirling and scraping the bottom often, until it foams and turns golden brown and nutty, about 4 minutes. Pour into a large heatproof bowl and cool 1 minute.",
+        "timer": 240
+      },
+      {
+        "title": "Add cold butter",
+        "text": "Stir in {i:butter2} until melted. Test one piece first: it should melt quietly, not sizzle."
+      },
+      {
+        "title": "Sugar and egg replacer",
+        "text": "Whisk in {i:sugar} until no lumps remain. Add the egg replacer mixture and whisk until smooth, about 30 seconds, then whisk in {i:vanilla}."
+      },
+      {
+        "title": "Fold",
+        "text": "With a spatula, fold in the flour mixture just until no dry spots remain, then fold in {i:choc}. If the dough slumps, stir a few times and rest 5 to 10 minutes until a scoop holds its shape."
+      },
+      {
+        "title": "Scoop",
+        "text": "Scoop {n:16} balls (about 3 tbsp each) and divide them between the 2 sheets, well spaced."
+      },
+      {
+        "title": "Bake",
+        "text": "Bake 8 to 10 minutes, until deep golden and firm at the edges. Rotate the sheets only if they brown unevenly. Cool on the sheets.",
+        "timer": 540
+      }
+    ],
+    "notes": [
+      "Egg replacer: 2 tbsp powder + 4 tbsp water stands in for 1 egg + 2 yolks (Bob's Red Mill ratios: 1 tbsp + 2 tbsp water per egg, 1½ tsp + 1 tbsp water per yolk).",
+      "Keeps 3 days in an airtight container at room temperature.",
+      "Adapted from Bon Appétit's BA's Best Chocolate Chip Cookies (Chris Morocco)."
     ]
   }
 ]
