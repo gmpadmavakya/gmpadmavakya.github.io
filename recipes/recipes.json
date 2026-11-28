@@ -1,14 +1,13 @@
 [
   {
-    "slug": "mumbai-eggless-pav",
-    "title": "Mumbai Eggless Pav",
+    "slug": "mumbai-pav",
+    "title": "Mumbai Pav",
     "tagline": "Soft, fluffy, buttery ladi pav.",
     "servings": 12,
     "servingLabel": "pav",
     "time": "About 3 hours (mostly rising)",
     "tags": [
       "bread",
-      "eggless",
       "baking"
     ],
     "ingredients": [
@@ -127,14 +126,13 @@
   },
   {
     "slug": "brown-butter-chocolate-chip-cookies",
-    "title": "Eggless Brown Butter Chocolate Chip Cookies",
+    "title": "Brown Butter Chocolate Chip Cookies",
     "tagline": "Crisp edges, chewy centers, deep brown-butter flavor.",
     "servings": 16,
     "servingLabel": "cookies",
     "time": "About 35 minutes",
     "tags": [
       "cookies",
-      "eggless",
       "baking"
     ],
     "ingredients": [
@@ -257,6 +255,121 @@
       "Egg replacer: 2 tbsp powder + 4 tbsp water stands in for 1 egg + 2 yolks (Bob's Red Mill ratios: 1 tbsp + 2 tbsp water per egg, 1½ tsp + 1 tbsp water per yolk).",
       "Keeps 3 days in an airtight container at room temperature.",
       "Adapted from Bon Appétit's BA's Best Chocolate Chip Cookies (Chris Morocco)."
+    ]
+  },
+  {
+    "slug": "old-fashioned-pancakes",
+    "title": "Old-Fashioned Pancakes",
+    "tagline": "Fluffy, classic breakfast pancakes.",
+    "servings": 8,
+    "servingLabel": "pancakes",
+    "time": "About 20 minutes",
+    "tags": [
+      "breakfast",
+      "pancakes"
+    ],
+    "ingredients": [
+      {
+        "id": "replacer",
+        "name": "Bob's Red Mill Egg Replacer",
+        "short": "egg replacer",
+        "qty": 10,
+        "unit": "g",
+        "density": 0.676
+      },
+      {
+        "id": "water",
+        "name": "water (for egg replacer)",
+        "short": "water",
+        "qty": 30,
+        "unit": "ml"
+      },
+      {
+        "id": "flour",
+        "name": "all-purpose flour",
+        "short": "flour",
+        "qty": 190,
+        "unit": "g",
+        "density": 0.535
+      },
+      {
+        "id": "bp",
+        "name": "baking powder",
+        "short": "baking powder",
+        "qty": 14,
+        "unit": "g",
+        "density": 0.81
+      },
+      {
+        "id": "sugar",
+        "name": "white sugar",
+        "short": "sugar",
+        "qty": 12.5,
+        "unit": "g",
+        "density": 0.845
+      },
+      {
+        "id": "salt",
+        "name": "fine salt, or more to taste",
+        "short": "salt",
+        "qty": 1.5,
+        "unit": "g",
+        "density": 1.2
+      },
+      {
+        "id": "milk",
+        "name": "milk",
+        "short": "milk",
+        "qty": 296,
+        "unit": "ml"
+      },
+      {
+        "id": "butter",
+        "name": "butter, melted",
+        "short": "melted butter",
+        "qty": 42,
+        "unit": "g",
+        "density": 0.959
+      },
+      {
+        "id": "oil",
+        "name": "oil, for the griddle",
+        "short": "oil",
+        "qty": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix egg replacer",
+        "text": "Whisk {i:replacer} with {i:water} until smooth and let it thicken.",
+        "timer": 60
+      },
+      {
+        "title": "Dry ingredients",
+        "text": "Sift or whisk {i:flour}, {i:bp}, {i:sugar} and {i:salt} together in a large bowl. Make a well in the center."
+      },
+      {
+        "title": "Batter",
+        "text": "Pour {i:milk}, {i:butter} and the egg replacer mixture into the well. Whisk just until smooth."
+      },
+      {
+        "title": "Heat the griddle",
+        "text": "Heat a griddle or pan over medium-high heat and grease it lightly with {i:oil}."
+      },
+      {
+        "title": "Cook",
+        "text": "Pour about {v:60} batter per pancake. Cook until bubbles form and the edges look dry, 2 to 3 minutes, then flip and cook until browned underneath.",
+        "timer": 150
+      },
+      {
+        "title": "Repeat",
+        "text": "Repeat with the rest of the batter, re-oiling the pan as needed. Makes about {n:8} pancakes."
+      }
+    ],
+    "notes": [
+      "Egg replacer: 1 tbsp powder + 2 tbsp water replaces 1 egg (Bob's Red Mill ratio).",
+      "Adapted from Allrecipes' Good Old-Fashioned Pancakes."
     ]
   }
 ]
