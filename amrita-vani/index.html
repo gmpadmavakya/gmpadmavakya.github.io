@@ -216,6 +216,13 @@ h2 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; margin: 0
 .pic img { display: block; width: 100%; height: auto; aspect-ratio: 1 }
 .pic figcaption { padding: 10px 12px; font-family: var(--serif); font-size: .88rem; color: var(--muted) }
 .pic figcaption a { font-family: var(--sans); font-size: .8rem; margin-left: 4px }
+.picbar { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap }
+.picbar input { flex: 1 1 220px; min-width: 0 }
+.pic img { background: var(--raised) }
+.pic figcaption > span { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; min-width: 0 }
+.pic figcaption > span.open { -webkit-line-clamp: unset }
+.more-wrap { display: flex; justify-content: center; margin-top: 16px }
+.empty { color: var(--muted) }
 .pic.ghost { aspect-ratio: 1; border-style: dashed; background: var(--raised) var(--lotus-mark) center / 28% no-repeat; opacity: .5 }
 .sub-box { background: var(--raised); border-radius: 16px; padding: 22px; display: grid; gap: 14px; grid-template-columns: 1fr; margin-block: 14px 0 }
 @media (min-width: 760px) { .sub-box { grid-template-columns: 1.2fr 1fr; align-items: center } }
@@ -459,15 +466,12 @@ dialog .row { margin-top: 12px }
 <div id="view-pictures" class="view" hidden>
   <div class="wrap">
     <section>
-      <div class="soon"><h2 style="margin:0">Picture quotes <span class="cnt" id="picCount"></span></h2><span class="soon-tag">Coming soon</span></div>
-      <p class="lede">The English picture quotes shared in the Amrita Droplets groups are being added here, each linked to its words in the collection. Here is the first one.</p>
-      <div class="pics">
-        <figure class="pic">
-          <a href="pictures/every-time-you-are-passing-the-test.jpg" target="_blank" rel="noopener"><img src="pictures/every-time-you-are-passing-the-test.jpg" alt="Picture quote: Every time you are passing the test, you are coming closer to God. Radhanath Swami" width="1080" height="1080" loading="lazy"></a>
-          <figcaption><span>Every time you are passing the test, you are coming closer to God. <a href="#qc5eb6051">Open quote</a></span><button class="ic sm" type="button" data-share-pic="1" data-q="qc5eb6051" data-text="Every time you are passing the test, you are coming closer to God." aria-label="Share picture quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></figcaption>
-        </figure>
-        <div class="pic ghost" aria-hidden="true"></div><div class="pic ghost" aria-hidden="true"></div><div class="pic ghost" aria-hidden="true"></div><div class="pic ghost" aria-hidden="true"></div><div class="pic ghost" aria-hidden="true"></div>
-      </div>
+      <h2 style="margin:0">Picture quotes <span class="cnt" id="picCount"></span></h2>
+      <p class="lede">Picture quotes of His Holiness Radhanath Swami. Tap a picture to open it full size, or open its words in the collection.</p>
+      <div class="searchrow picbar"><input id="picSearch" type="search" placeholder="Search the picture quotes" aria-label="Search the picture quotes" autocomplete="off"><span class="cnt" id="picShown"></span></div>
+      <div class="pics" id="pics"></div>
+      <p class="empty" id="picEmpty" hidden>No picture quotes match that search.</p>
+      <div class="more-wrap"><button class="btn" type="button" id="picMore" hidden>Show more</button></div>
     </section>
   </div>
 </div>
@@ -599,6 +603,7 @@ function route() {
   if (v === 'saved') renderSaved();
   if (v === 'droplets' && !clipsListed) renderClips(true);
   if (v === 'explore' && !listed) renderList(true);
+  if (v === 'pictures' && !picN) loadPics().then(() => renderPics(true));
   show(v); window.scrollTo({top: 0});
 }
 
@@ -862,6 +867,40 @@ function renderTodayClip() {
   $('featureClip').innerHTML = featureCard(c, 'Featured today');
 }
 
+/* picture quotes */
+let P = null, picN = 0, picList = [];
+const PIC_STEP = 48;
+function picCard(p) {
+  const src = p.src || ('pictures/an/' + p.id + '.jpg'), th = p.th || ('pictures/an/t/' + p.id + '.jpg');
+  const ratio = p.w && p.h ? ` style="aspect-ratio:${p.w}/${p.h}"` : '';
+  return `<figure class="pic"><a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(th)}" alt="${esc('Picture quote: ' + p.c)}"${ratio} loading="lazy" decoding="async"></a>`
+    + `<figcaption><span>${esc(p.c)}${p.q && byId[p.q] ? ` <a href="#${esc(p.q)}">Open quote</a>` : ''}</span>`
+    + `<button class="ic sm" type="button" data-share-pic="1" data-q="${esc(p.q || '')}" data-text="${esc(p.c)}" aria-label="Share picture quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></figcaption></figure>`;
+}
+function renderPics(reset) {
+  if (!P) return;
+  if (reset) {
+    const k = norm($('picSearch').value || '');
+    picList = k ? P.filter(p => p._s.includes(k)) : P; picN = 0; $('pics').innerHTML = '';
+  }
+  const add = picList.slice(picN, picN + PIC_STEP); picN += add.length;
+  $('pics').insertAdjacentHTML('beforeend', add.map(picCard).join(''));
+  $('picMore').hidden = picN >= picList.length;
+  $('picEmpty').hidden = picList.length > 0;
+  $('picShown').textContent = $('picSearch').value ? picList.length.toLocaleString() + ' found' : '';
+}
+function loadPics() {
+  if (P) return Promise.resolve(P);
+  return getJSON('pictures.json', []).then(d => {
+    const first = {id: 'wa1', src: 'pictures/every-time-you-are-passing-the-test.jpg', th: 'pictures/every-time-you-are-passing-the-test.jpg', w: 1080, h: 1080, c: 'Every time you are passing the test, you are coming closer to God.', q: 'qc5eb6051'};
+    P = [first, ...d]; P.forEach(p => { p._s = norm(p.c); });
+    $('picCount').textContent = '(' + P.length.toLocaleString() + ')';
+    return P;
+  });
+}
+$('picSearch').addEventListener('input', () => renderPics(true));
+$('picMore').onclick = () => renderPics(false);
+
 window.addEventListener('hashchange', route);
 const getJSON = (u, d) => fetch(u).then(r => r.ok ? r.json() : d).catch(() => d);
 Promise.all([fetch('quotes.json').then(r => r.json()), getJSON('clips.json', []), getJSON('festivals.json', null)]).then(([d, cl, fe]) => {
@@ -870,7 +909,7 @@ Promise.all([fetch('quotes.json').then(r => r.json()), getJSON('clips.json', [])
   FEST = fe;
   fillLangSel();
   $('dropCount').textContent = C.length ? '(' + C.length.toLocaleString() + ')' : '';
-  $('picCount').textContent = '(' + document.querySelectorAll('#view-pictures .pic:not(.ghost)').length + ')';
+  loadPics();
   const pool = Q.filter(q => q.t.length < 280).sort((a, b) => a.id.localeCompare(b.id));
   setDaily(pool[hash(todayKey()) % pool.length], 'Today\'s focus · ' + new Date().toLocaleDateString(undefined, {weekday: 'long', month: 'long', day: 'numeric'}));
   renderThemes(); renderClipThemes(); renderFestival(); renderTodayClip(); renderOnDay(); route();
