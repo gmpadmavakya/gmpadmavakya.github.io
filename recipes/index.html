@@ -274,7 +274,6 @@
           <span class="label">${esc(label)}</span></div>
         <div class="group" id="mult"></div>
         <div class="group"><div class="seg" id="sys"><button data-s="metric">Metric</button><button data-s="us">US</button></div></div>
-        <div class="group" id="viewg"><div class="seg" id="view"><button data-v="map">Map</button><button data-v="list">List</button></div></div>
       </div>
       <div id="mapView" hidden></div>
       <div id="listView"><h3>Ingredients <small id="ingCount"></small></h3><ul class="check" id="ing"></ul>
@@ -289,11 +288,9 @@
     let tipId = null;
     function renderMap() {
       const mv = document.getElementById('mapView'), lv = document.getElementById('listView');
-      if (!r.map) { document.getElementById('viewg').hidden = true; mv.hidden = true; lv.hidden = false; return; }
-      const view = st.view || 'map';
-      document.querySelectorAll('#view button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
-      mv.hidden = view !== 'map'; lv.hidden = view === 'map';
-      if (view !== 'map') return;
+      lv.hidden = false;
+      if (!r.map) { mv.hidden = true; return; }
+      mv.hidden = false;
       const f = st.servings / r.servings, m = r.map, cols = m.cols, top = m.prep ? 2 : 1;
       const tok = txt => esc(txt).replace(/\{([intwv]):([^}]+)\}/g, (x, k, v) => {
         if (k === 'i') { const i = byId[v]; return i ? `<b>${esc(amount(i, f, st.sys))}</b> ${esc(i.short || i.name)}` : x; }
@@ -385,7 +382,6 @@
       const li = e.target.closest('li'); if (!li) return; const n = li.dataset.s; st.step[n] = !st.step[n]; save(); render();
     };
     document.getElementById('reset').onclick = () => { st.ing = {}; st.step = {}; st.map = {}; save(); render(); };
-    document.getElementById('view').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { st.view = b.dataset.v; save(); render(); } };
     document.getElementById('mapView').onclick = e => {
       const rb = e.target.closest('.treset'); if (rb) { resetTimer(rb.dataset.n); return; }
       const tb = e.target.closest('.timer'); if (tb) { toggleTimer(tb); return; }
