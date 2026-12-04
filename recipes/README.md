@@ -11,3 +11,7 @@ All recipes live in `recipes.json`. Add a recipe by appending an object:
 - `steps`: `{ title, text, timer }` (timer in seconds). Inline tokens in `text`:
   - `{i:id}` scaled ingredient amount + short name
   - `{n:12}` scaled count, `{w:65}` fixed weight, `{v:240}` fixed volume, `{t:180}` oven temp in °C
+- `map` (optional) shows a Map view: ingredients as rows, steps as colored boxes spanning the rows they use, joined by arrows.
+  - `prep`: one box across the top. `rows`: ingredient ids in order. `cols`: columns of step boxes.
+  - Box: `{ id, kind, title, text, tip, rows: [first, last], w, timer, n }`. `kind` is `prep`, `wet`, `dry`, `combine`, `oven` or `cool` (sets the color). `n` is the matching step index so map and list timers stay in sync.
+  - Each box's rows must be contiguous, so order `rows` to keep each step's ingredients together.
