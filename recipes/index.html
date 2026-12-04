@@ -79,7 +79,9 @@
   .stitle { font-weight: 600; display: block; }
   .stitle::before { content: counter(s) ". "; font-family: 'IBM Plex Mono', monospace; color: var(--tan); font-weight: 400; }
   .q { background: var(--hl); color: var(--ink); border-radius: 3px; padding: 0 .2rem; font-weight: 600; white-space: nowrap; }
-  .timer { margin-top: .45rem; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .25rem .7rem; font-family: 'IBM Plex Mono', monospace; font-size: .78rem; cursor: pointer; color: var(--brick); }
+  .tw { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .6rem; }
+  .timer { border: 2px solid var(--brick); background: var(--card); border-radius: 12px; padding: .7rem 1.2rem; min-height: 3.2rem; font-family: 'IBM Plex Mono', monospace; font-size: 1.35rem; font-weight: 600; cursor: pointer; color: var(--brick); }
+  .treset { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: .7rem 1rem; min-height: 3.2rem; font-family: 'IBM Plex Mono', monospace; font-size: 1rem; cursor: pointer; color: var(--ink-soft); }
   .timer.run { background: var(--brick); color: var(--paper); border-color: var(--brick); }
   .timer.ring { background: var(--gold); color: #1A1714; border-color: var(--gold); animation: pulse 1s infinite; }
   @keyframes pulse { 50% { opacity: .6; } }
@@ -271,7 +273,7 @@
           if (k === 'v') return `<span class="q">${st.sys === 'metric' ? metric(parseFloat(v), 'ml') : volUS(parseFloat(v))}</span>`;
           return m;
         });
-        const t = s.timer ? `<br><button class="timer" data-t="${s.timer}" data-n="${n}">⏱ ${fmtTime(s.timer)}</button>` : '';
+        const t = s.timer ? `<span class="tw"><button class="timer" data-t="${s.timer}" data-n="${n}">⏱ ${fmtTime(s.timer)}</button><button class="treset" data-n="${n}" hidden>↺ Reset</button></span>` : '';
         return `<li data-s="${n}" class="${st.step[n] ? 'done' : ''}"><span class="box"></span><span class="txt"><span class="stitle">${esc(s.title)}</span>${html}${t}</span></li>`;
       }).join('');
 
@@ -289,6 +291,7 @@
     document.getElementById('sys').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { st.sys = b.dataset.s; save(); render(); } };
     document.getElementById('ing').onclick = e => { const li = e.target.closest('li'); if (!li) return; const id = li.dataset.i; st.ing[id] = !st.ing[id]; save(); render(); };
     document.getElementById('steps').onclick = e => {
+      const rb = e.target.closest('.treset'); if (rb) { resetTimer(rb.dataset.n); return; }
       const tb = e.target.closest('.timer'); if (tb) { toggleTimer(tb); return; }
       const li = e.target.closest('li'); if (!li) return; const n = li.dataset.s; st.step[n] = !st.step[n]; save(); render();
     };
@@ -303,8 +306,10 @@
     if (!live && !x) return h ? (m ? `${h} h ${m} min` : `${h} h`) : `${m} min`;
     return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; }
   function btn(n) { return document.querySelector(`.timer[data-n="${n}"]`); }
+  function resetTimer(n) { const t = timers[n]; if (t) { clearInterval(t.iv); delete timers[n]; } paint(n); }
   function paint(n) {
     const b = btn(n), t = timers[n]; if (!b) return;
+    const rb = document.querySelector(`.treset[data-n="${n}"]`); if (rb) rb.hidden = !t;
     b.classList.remove('run', 'ring');
     if (!t) { b.textContent = '⏱ ' + fmtTime(+b.dataset.t); return; }
     if (t.ringing) { b.classList.add('ring'); b.textContent = '⏰ Done, tap to stop'; return; }
