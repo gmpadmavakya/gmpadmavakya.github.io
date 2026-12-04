@@ -77,44 +77,79 @@
     "steps": [
       {
         "title": "Mix dough",
-        "text": "Warm {i:milk} until it feels just warm on your wrist, not hot. Combine {i:flour}, {i:sugar} and {i:yeast}, then add the milk. Mix 3 minutes, rest 5 minutes, then add {i:salt}."
+        "text": [
+          "Warm {i:milk} until it feels just warm on your wrist, not hot.",
+          "Combine {i:flour}, {i:sugar} and {i:yeast}, then add the milk.",
+          "Mix 3 minutes, rest 5 minutes, then add {i:salt}."
+        ]
       },
       {
         "title": "Knead",
-        "text": "Add {i:butter} a little at a time. Knead 10 to 12 minutes in a mixer (15 to 18 by hand) until smooth and stretchy and it passes the windowpane test. The dough should be soft and slightly tacky; don't add extra flour.",
+        "text": [
+          "Add {i:butter} a little at a time.",
+          "Knead 10 to 12 minutes in a mixer (15 to 18 by hand) until smooth and stretchy and it passes the windowpane test.",
+          "The dough should be soft and slightly tacky; don't add extra flour."
+        ],
         "timer": 720
       },
       {
         "title": "First rise",
-        "text": "Place in a lightly oiled bowl, turn once to coat, cover with greased cling wrap, and rise in a warm spot until doubled, about 1 hour.",
+        "text": [
+          "Place in a lightly oiled bowl and turn once to coat.",
+          "Cover with greased cling wrap.",
+          "Rise in a warm spot until doubled, about 1 hour."
+        ],
         "timer": 3600
       },
       {
         "title": "Divide and shape",
-        "text": "Punch down gently. Divide into {n:12} pieces of about {w:65} each. Roll each into a tight smooth ball and place in a greased tray, almost touching."
+        "text": [
+          "Punch down gently.",
+          "Divide into {n:12} pieces of about {w:65} each.",
+          "Roll each into a tight smooth ball and place in a greased tray, almost touching."
+        ]
       },
       {
         "title": "Second proof",
-        "text": "Cover loosely with greased cling wrap and proof until puffed and the balls touch each other, about 45 minutes.",
+        "text": [
+          "Cover loosely with greased cling wrap.",
+          "Proof until puffed and the balls touch each other, about 45 minutes."
+        ],
         "timer": 2700
       },
       {
         "title": "Preheat with water tray",
-        "text": "Put an empty metal tray (not glass) on the bottom rack and preheat the oven to {t:180} with the tray inside."
+        "text": [
+          "Put an empty metal tray (not glass) on the bottom rack.",
+          "Preheat the oven to {t:180} with the tray inside."
+        ]
       },
       {
         "title": "Wash and bake with steam",
-        "text": "Remove the wrap and brush the tops with {i:wash}. Put the pav on the middle rack, then pour {v:240} boiling water into the bottom tray and close the door fast. Use oven mitts and keep your face away from the steam. Bake 13 minutes.",
+        "text": [
+          "Remove the wrap and brush the tops with {i:wash}.",
+          "Put the pav on the middle rack.",
+          "Pour {v:240} boiling water into the bottom tray and close the door fast.",
+          "Use oven mitts and keep your face away from the steam.",
+          "Bake 13 minutes."
+        ],
         "timer": 780
       },
       {
         "title": "Remove water tray",
-        "text": "Carefully take out the water tray. Bake 5 more minutes, until the tops are light golden.",
+        "text": [
+          "Carefully take out the water tray.",
+          "Bake 5 more minutes, until the tops are light golden."
+        ],
         "timer": 300
       },
       {
         "title": "Butter and rest",
-        "text": "Brush the hot pav generously with {i:brush}. Cover with a clean towel for 15 minutes so the crust stays soft. Cool fully, then store in a sealed bag.",
+        "text": [
+          "Brush the hot pav generously with {i:brush}.",
+          "Cover with a clean towel for 15 minutes so the crust stays soft.",
+          "Cool fully, then store in a sealed bag."
+        ],
         "timer": 900
       }
     ],
@@ -384,37 +419,66 @@
     "steps": [
       {
         "title": "Prep",
-        "text": "Set racks in the upper and lower thirds of the oven and preheat to {t:190}. Line 2 baking sheets with parchment. Whisk {i:flour}, {i:salt} and {i:soda} in a bowl; set aside."
+        "text": [
+          "Set racks in the upper and lower thirds of the oven and preheat to {t:190}.",
+          "Line 2 baking sheets with parchment.",
+          "Whisk {i:flour}, {i:salt} and {i:soda} in a bowl; set aside."
+        ]
       },
       {
         "title": "Mix egg replacer",
-        "text": "Whisk {i:replacer} with {i:water} until smooth. Let it thicken while you brown the butter.",
+        "text": [
+          "Whisk {i:replacer} with {i:water} until smooth.",
+          "Let it thicken while you brown the butter."
+        ],
         "timer": 60
       },
       {
         "title": "Brown the butter",
-        "text": "Melt {i:butter1} in a large saucepan over medium heat, swirling and scraping the bottom often, until it foams and turns golden brown and nutty, about 4 minutes. Pour into a large heatproof bowl and cool 1 minute.",
+        "text": [
+          "Melt {i:butter1} in a large saucepan over medium heat.",
+          "Swirl and scrape the bottom often until it foams and turns golden brown and nutty, about 4 minutes.",
+          "Pour into a large heatproof bowl and cool 1 minute."
+        ],
         "timer": 240
       },
       {
         "title": "Add cold butter",
-        "text": "Stir in {i:butter2} until melted. Test one piece first: it should melt quietly, not sizzle."
+        "text": [
+          "Stir in {i:butter2} until melted.",
+          "Test one piece first: it should melt quietly, not sizzle."
+        ]
       },
       {
         "title": "Sugar and egg replacer",
-        "text": "Whisk in {i:sugar} until no lumps remain. Add the egg replacer mixture and whisk until smooth, about 30 seconds, then whisk in {i:vanilla}."
+        "text": [
+          "Whisk in {i:sugar} until no lumps remain.",
+          "Add the egg replacer mixture and whisk until smooth, about 30 seconds.",
+          "Whisk in {i:vanilla}."
+        ]
       },
       {
         "title": "Fold",
-        "text": "With a spatula, fold in the flour mixture just until no dry spots remain, then fold in {i:choc}. If the dough slumps, stir a few times and rest 5 to 10 minutes until a scoop holds its shape."
+        "text": [
+          "With a spatula, fold in the flour mixture just until no dry spots remain.",
+          "Fold in {i:choc}.",
+          "If the dough slumps, stir a few times and rest 5 to 10 minutes until a scoop holds its shape."
+        ]
       },
       {
         "title": "Scoop",
-        "text": "Scoop {n:16} balls (about 3 tbsp each) and divide them between the 2 sheets, well spaced."
+        "text": [
+          "Scoop {n:16} balls (about 3 tbsp each).",
+          "Divide them between the 2 sheets, well spaced."
+        ]
       },
       {
         "title": "Bake",
-        "text": "Bake 8 to 10 minutes, until deep golden and firm at the edges. Rotate the sheets only if they brown unevenly. Cool on the sheets.",
+        "text": [
+          "Bake 8 to 10 minutes, until deep golden and firm at the edges.",
+          "Rotate the sheets only if they brown unevenly.",
+          "Cool on the sheets."
+        ],
         "timer": 540
       }
     ],
@@ -641,29 +705,48 @@
     "steps": [
       {
         "title": "Mix egg replacer",
-        "text": "Whisk {i:replacer} with {i:water} until smooth and let it thicken.",
+        "text": [
+          "Whisk {i:replacer} with {i:water} until smooth.",
+          "Let it thicken."
+        ],
         "timer": 60
       },
       {
         "title": "Dry ingredients",
-        "text": "Sift or whisk {i:flour}, {i:bp}, {i:sugar} and {i:salt} together in a large bowl. Make a well in the center."
+        "text": [
+          "Sift or whisk {i:flour}, {i:bp}, {i:sugar} and {i:salt} together in a large bowl.",
+          "Make a well in the center."
+        ]
       },
       {
         "title": "Batter",
-        "text": "Pour {i:milk}, {i:butter} and the egg replacer mixture into the well. Whisk just until smooth."
+        "text": [
+          "Pour {i:milk}, {i:butter} and the egg replacer mixture into the well.",
+          "Whisk just until smooth."
+        ]
       },
       {
         "title": "Heat the griddle",
-        "text": "Heat a griddle or pan over medium-high heat and grease it lightly with {i:oil}."
+        "text": [
+          "Heat a griddle or pan over medium-high heat.",
+          "Grease it lightly with {i:oil}."
+        ]
       },
       {
         "title": "Cook",
-        "text": "Pour about {v:60} batter per pancake. Cook until bubbles form and the edges look dry, 2 to 3 minutes, then flip and cook until browned underneath.",
+        "text": [
+          "Pour about {v:60} batter per pancake.",
+          "Cook until bubbles form and the edges look dry, 2 to 3 minutes.",
+          "Flip and cook until browned underneath."
+        ],
         "timer": 150
       },
       {
         "title": "Repeat",
-        "text": "Repeat with the rest of the batter, re-oiling the pan as needed. Makes about {n:8} pancakes."
+        "text": [
+          "Repeat with the rest of the batter, re-oiling the pan as needed.",
+          "Makes about {n:8} pancakes."
+        ]
       }
     ],
     "notes": [
