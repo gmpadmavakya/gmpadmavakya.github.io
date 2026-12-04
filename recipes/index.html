@@ -89,6 +89,8 @@
   .notes { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .4rem 1.1rem; }
   .notes li { margin: .5rem 0; color: var(--ink-soft); }
   .foot { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.6rem; }
+  ul.subl { margin: .25rem 0 0; padding-left: 1.1rem; list-style: disc; }
+  .check ul.subl li { display: list-item; padding: .1rem 0; border: 0; cursor: inherit; counter-increment: none; }
   /* recipe map */
   .k-prep { --k: #2F8F83; } .k-wet { --k: #3B6FB6; } .k-dry { --k: #C98314; } .k-combine { --k: #7A4FA3; } .k-oven { --k: #D9583F; } .k-cool { --k: #5E7686; }
   .done.k-prep, .done.k-wet, .done.k-dry, .done.k-combine, .done.k-oven, .done.k-cool, .mbox.done, .mlab.done { --k: #3E9B4F; }
@@ -350,7 +352,7 @@
         `<li data-i="${i.id}" class="${st.ing[i.id] ? 'done' : ''}"><span class="box"></span><span class="txt"><span class="amt">${esc(amount(i, f, st.sys))}</span>${esc(i.name)}</span></li>`).join('');
 
       document.getElementById('steps').innerHTML = r.steps.map((s, n) => {
-        const html = esc(s.text).replace(/\{([intwv]):([^}]+)\}/g, (m, k, v) => {
+        const fill = txt => esc(txt).replace(/\{([intwv]):([^}]+)\}/g, (m, k, v) => {
           if (k === 'i') { const i = byId[v]; return i ? `<span class="q">${esc(amount(i, f, st.sys))}</span> ${esc(i.short || i.name)}` : m; }
           if (k === 'n') return `<span class="q">${frac(parseFloat(v) * f, [2]).txt}</span>`;
           if (k === 't') return `<span class="q">${tempTxt(parseFloat(v), st.sys)}</span>`;
@@ -358,6 +360,7 @@
           if (k === 'v') return `<span class="q">${st.sys === 'metric' ? metric(parseFloat(v), 'ml') : volUS(parseFloat(v))}</span>`;
           return m;
         });
+        const html = Array.isArray(s.text) ? '<ul class="subl">' + s.text.map(x => '<li>' + fill(x) + '</li>').join('') + '</ul>' : fill(s.text);
         const t = s.timer ? `<span class="tw"><button class="timer" data-t="${s.timer}" data-n="${n}">⏱ ${fmtTime(s.timer)}</button><button class="treset" data-n="${n}" hidden>↺ Reset</button></span>` : '';
         return `<li data-s="${n}" class="${st.step[n] ? 'done' : ''}"><span class="box"></span><span class="txt"><span class="stitle">${esc(s.title)}</span>${html}${t}</span></li>`;
       }).join('');

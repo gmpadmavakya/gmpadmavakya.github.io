@@ -8,7 +8,7 @@ All recipes live in `recipes.json`. Add a recipe by appending an object:
 - `ingredients`: `{ id, name, short, qty, unit, density }`
   - `unit`: `g` or `ml` (converted for US), `pc` for counts, or any text unit (tsp, pinch) shown as written
   - `density` (g per ml) lets grams show as cups/tbsp/tsp in US mode
-- `steps`: `{ title, text, timer }` (timer in seconds). Inline tokens in `text`:
+- `steps`: `{ title, text, timer }` (timer in seconds). `text` can be a string or a list of strings (shown as sub-bullets). Inline tokens in `text`:
   - `{i:id}` scaled ingredient amount + short name
   - `{n:12}` scaled count, `{w:65}` fixed weight, `{v:240}` fixed volume, `{t:180}` oven temp in °C
 - `map` (optional) shows a Map view: ingredients as rows, steps as colored boxes spanning the rows they use, joined by arrows.
