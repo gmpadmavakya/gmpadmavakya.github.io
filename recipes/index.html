@@ -89,6 +89,37 @@
   .notes { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .4rem 1.1rem; }
   .notes li { margin: .5rem 0; color: var(--ink-soft); }
   .foot { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.6rem; }
+  ul.subl { margin: .25rem 0 0; padding-left: 1.1rem; list-style: disc; }
+  .check ul.subl li { display: list-item; padding: .1rem 0; border: 0; cursor: inherit; counter-increment: none; }
+  /* recipe map */
+  .k-prep { --k: #2F8F83; } .k-wet { --k: #3B6FB6; } .k-dry { --k: #C98314; } .k-combine { --k: #7A4FA3; } .k-oven { --k: #D9583F; } .k-cool { --k: #5E7686; }
+  .done.k-prep, .done.k-wet, .done.k-dry, .done.k-combine, .done.k-oven, .done.k-cool, .mbox.done, .mlab.done { --k: #3E9B4F; }
+  .maphint { color: var(--ink-soft); font-size: .9rem; margin: .2rem 0 .7rem; }
+  .mapscroll { width: min(1240px, calc(100vw - 32px)); margin-left: calc(50% - min(620px, 50vw - 16px)); overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: .4rem; }
+  .mgrid { --lab: 134px; display: grid; row-gap: 6px; width: max-content; }
+  @media (max-width: 600px) { .mgrid { --lab: 110px; } .mlab { font-size: .8rem; padding: .35rem .4rem; } }
+  .mlab { position: sticky; left: 0; z-index: 2; background: color-mix(in srgb, var(--k) 16%, var(--card)); border: 1px solid color-mix(in srgb, var(--k) 45%, var(--line)); border-left: 6px solid var(--k); border-radius: 8px; padding: .4rem .5rem; font-size: .86rem; line-height: 1.25; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
+  .mlab b { font-family: 'IBM Plex Mono', monospace; font-size: .82rem; color: var(--ink); }
+  .mlab.done span, .mbox.done .mx { text-decoration: line-through; text-decoration-thickness: 1px; }
+  .mlab.done b::before, .mbox.done .mt::before { content: "✓ "; color: var(--k); }
+  .mbox { background: color-mix(in srgb, var(--k) 22%, var(--card)); border: 2px solid var(--k); border-radius: 10px; padding: .45rem .5rem .5rem; font-size: .86rem; line-height: 1.3; cursor: pointer; position: relative; display: flex; flex-direction: column; gap: .3rem; }
+  .mbox .mt { font-weight: 700; font-size: .92rem; padding-right: 1.6rem; }
+  .mbox .mx b { font-family: 'IBM Plex Mono', monospace; font-size: .8rem; }
+  .mbox .info { position: absolute; top: .3rem; right: .3rem; width: 1.6rem; height: 1.6rem; border-radius: 999px; border: 1.5px solid var(--k); background: var(--card); color: var(--ink); font-weight: 700; font-size: .85rem; line-height: 1; cursor: pointer; padding: 0; }
+  .mbox .info.on { background: var(--k); color: #fff; }
+  .mprep .info { position: sticky; left: calc(var(--lab) + 10px); top: auto; right: auto; order: 5; align-self: flex-start; }
+  .mprep .mt { padding-right: 0; }
+  .mbox .tw { margin-top: .2rem; }
+  .mbox .timer { width: 100%; padding: .55rem .5rem; font-size: 1.25rem; }
+  .mbox .treset { width: 100%; padding: .45rem; min-height: 2.6rem; }
+  .mprep > .mt, .mprep > .mx, .mprep > .tw { position: sticky; left: calc(var(--lab) + 10px); max-width: min(560px, calc(100vw - var(--lab) - 80px)); }
+  .arr { display: flex; align-items: center; padding: 0 3px; }
+  .arr i { flex: 1; min-width: 6px; height: 10px; background: var(--k); border-radius: 3px 0 0 3px; }
+  .arr b { flex: none; width: 15px; height: 26px; background: var(--k); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .arr.fat i { height: 18px; }
+  .arr.fat b { width: 18px; height: 38px; }
+  .mtip { margin-top: .7rem; background: color-mix(in srgb, var(--k) 14%, var(--card)); border: 1px solid var(--line); border-left: 6px solid var(--k); border-radius: 8px; padding: .6rem .8rem; }
+  .mtip strong { display: block; margin-bottom: .1rem; }
   .msg { text-align: center; color: var(--tan); padding: 2rem 0; }
 </style>
 </head>
@@ -246,14 +277,70 @@
         <div class="group" id="mult"></div>
         <div class="group"><div class="seg" id="sys"><button data-s="metric">Metric</button><button data-s="us">US</button></div></div>
       </div>
-      <h3>Ingredients <small id="ingCount"></small></h3><ul class="check" id="ing"></ul>
-      <h3>Steps <small id="stepCount"></small></h3><ol class="check steps" id="steps"></ol>
+      <div id="mapView" hidden></div>
+      <div id="listView"><h3>Ingredients <small id="ingCount"></small></h3><ul class="check" id="ing"></ul>
+      <h3>Steps <small id="stepCount"></small></h3><ol class="check steps" id="steps"></ol></div>
       ${r.notes && r.notes.length ? '<h3>Notes</h3><ul class="notes">' + r.notes.map(n => `<li>${esc(n)}</li>`).join('') + '</ul>' : ''}
       <div class="foot"><button class="chip" id="reset">Clear checkmarks</button><button class="chip" id="wake">Keep screen on: off</button><a class="chip" href="#" style="text-decoration:none">All recipes</a></div>`;
 
     const srv = document.getElementById('srv');
     const multEl = document.getElementById('mult');
     const mults = [0.5, 1, 2, 3, 4];
+    st.map = st.map || {};
+    let tipId = null;
+    function renderMap() {
+      const mv = document.getElementById('mapView'), lv = document.getElementById('listView');
+      lv.hidden = false;
+      if (!r.map) { mv.hidden = true; return; }
+      mv.hidden = false;
+      const f = st.servings / r.servings, m = r.map, cols = m.cols, top = m.prep ? 2 : 1;
+      const tok = txt => esc(txt).replace(/\{([intwv]):([^}]+)\}/g, (x, k, v) => {
+        if (k === 'i') { const i = byId[v]; return i ? `<b>${esc(amount(i, f, st.sys))}</b> ${esc(i.short || i.name)}` : x; }
+        if (k === 't') return `<b>${tempTxt(parseFloat(v), st.sys)}</b>`;
+        if (k === 'n') return `<b>${frac(parseFloat(v) * f, [2]).txt}</b>`;
+        if (k === 'w') return `<b>${st.sys === 'metric' ? metric(parseFloat(v), 'g') : weightUS(parseFloat(v))}</b>`;
+        if (k === 'v') return `<b>${st.sys === 'metric' ? metric(parseFloat(v), 'ml') : volUS(parseFloat(v))}</b>`;
+        return x;
+      });
+      const timerHtml = b => b.timer ? `<span class="tw"><button class="timer" data-t="${b.timer}" data-n="${b.n}">⏱ ${fmtTime(b.timer)}</button><button class="treset" data-n="${b.n}" hidden>↺ Reset</button></span>` : '';
+      const boxHtml = (b, style, extra) => `<div class="mbox k-${b.kind} ${st.map[b.id] ? 'done' : ''} ${extra || ''}" data-b="${b.id}" style="${style}">
+        <button class="info ${tipId === b.id ? 'on' : ''}" data-tip="${b.id}" aria-label="How to">i</button>
+        <span class="mt">${esc(b.title)}</span><span class="mx">${tok(b.text)}</span>${timerHtml(b)}</div>`;
+      const all = {}; if (m.prep) all[m.prep.id] = m.prep; cols.forEach(c => c.forEach(b => all[b.id] = b));
+      const kindOf = {}; cols.forEach(c => c.forEach(b => { for (let x = b.rows[0]; x <= b.rows[1]; x++) if (!kindOf[x]) kindOf[x] = b.kind; }));
+      const widths = cols.map(c => Math.max(...c.map(b => b.w || 112)));
+      const tpl = ['var(--lab)'].concat(...widths.map(w => ['34px', w + 'px'])).join(' ');
+      const AC = c => 2 + c * 2, BC = c => 3 + c * 2;
+      let h = '';
+      if (m.prep) {
+        h += `<div class="mlab k-${m.prep.kind}" style="grid-row:1;grid-column:1;cursor:default"><b>Prep</b><span>before you start</span></div>`;
+        h += boxHtml(m.prep, 'grid-row:1;grid-column:2 / -1', 'mprep');
+      }
+      m.rows.forEach((id, x) => {
+        const i = byId[id];
+        h += `<div class="mlab k-${kindOf[x] || 'prep'} ${st.ing[id] ? 'done' : ''}" data-i="${id}" style="grid-row:${x + top};grid-column:1"><b>${esc(amount(i, f, st.sys))}</b><span>${esc(i.short || i.name)}</span></div>`;
+      });
+      const last = m.rows.map(() => -1);
+      cols.forEach((c, ci) => c.forEach(b => {
+        const [a, z] = b.rows;
+        let r0 = a;
+        while (r0 <= z) {
+          const L = last[r0]; let r1 = r0;
+          if (L >= 0) while (r1 + 1 <= z && last[r1 + 1] === L) r1++;
+          const from = L < 0 ? 2 : BC(L) + 1;
+          h += `<div class="arr k-${b.kind} ${L === ci - 1 && L >= 0 ? 'fat' : ''} ${st.map[b.id] ? 'done' : ''}" style="grid-row:${r0 + top} / ${r1 + top + 1};grid-column:${from} / ${AC(ci) + 1}"><i></i><b></b></div>`;
+          r0 = r1 + 1;
+        }
+        h += boxHtml(b, `grid-row:${a + top} / ${z + top + 1};grid-column:${BC(ci)}`);
+        for (let x = a; x <= z; x++) last[x] = ci;
+      }));
+      const tb = tipId && all[tipId];
+      mv.innerHTML = `<h3>Recipe map <small>${Object.keys(all).filter(k => st.map[k]).length} / ${Object.keys(all).length}</small></h3>
+        <p class="maphint">Follow the arrows left to right (swipe sideways on a phone). Tap a box when it is done (it turns green); tap again to undo. Tap <b>i</b> for a quick how-to.</p>
+        <div class="mapscroll"><div class="mgrid" style="grid-template-columns:${tpl}">${h}</div></div>
+        ${tb ? `<div class="mtip k-${tb.kind}"><strong>How to: ${esc(tb.title)}</strong>${tok(tb.tip || '')}</div>` : ''}`;
+    }
+
 
     function render() {
       const f = st.servings / r.servings;
@@ -265,7 +352,7 @@
         `<li data-i="${i.id}" class="${st.ing[i.id] ? 'done' : ''}"><span class="box"></span><span class="txt"><span class="amt">${esc(amount(i, f, st.sys))}</span>${esc(i.name)}</span></li>`).join('');
 
       document.getElementById('steps').innerHTML = r.steps.map((s, n) => {
-        const html = esc(s.text).replace(/\{([intwv]):([^}]+)\}/g, (m, k, v) => {
+        const fill = txt => esc(txt).replace(/\{([intwv]):([^}]+)\}/g, (m, k, v) => {
           if (k === 'i') { const i = byId[v]; return i ? `<span class="q">${esc(amount(i, f, st.sys))}</span> ${esc(i.short || i.name)}` : m; }
           if (k === 'n') return `<span class="q">${frac(parseFloat(v) * f, [2]).txt}</span>`;
           if (k === 't') return `<span class="q">${tempTxt(parseFloat(v), st.sys)}</span>`;
@@ -273,6 +360,7 @@
           if (k === 'v') return `<span class="q">${st.sys === 'metric' ? metric(parseFloat(v), 'ml') : volUS(parseFloat(v))}</span>`;
           return m;
         });
+        const html = Array.isArray(s.text) ? '<ul class="subl">' + s.text.map(x => '<li>' + fill(x) + '</li>').join('') + '</ul>' : fill(s.text);
         const t = s.timer ? `<span class="tw"><button class="timer" data-t="${s.timer}" data-n="${n}">⏱ ${fmtTime(s.timer)}</button><button class="treset" data-n="${n}" hidden>↺ Reset</button></span>` : '';
         return `<li data-s="${n}" class="${st.step[n] ? 'done' : ''}"><span class="box"></span><span class="txt"><span class="stitle">${esc(s.title)}</span>${html}${t}</span></li>`;
       }).join('');
@@ -280,6 +368,7 @@
       const ic = r.ingredients.filter(i => st.ing[i.id]).length, sc = r.steps.filter((_, n) => st.step[n]).length;
       document.getElementById('ingCount').textContent = ic + ' / ' + r.ingredients.length;
       document.getElementById('stepCount').textContent = sc + ' / ' + r.steps.length;
+      renderMap();
       restoreTimers();
     }
 
@@ -295,7 +384,14 @@
       const tb = e.target.closest('.timer'); if (tb) { toggleTimer(tb); return; }
       const li = e.target.closest('li'); if (!li) return; const n = li.dataset.s; st.step[n] = !st.step[n]; save(); render();
     };
-    document.getElementById('reset').onclick = () => { st.ing = {}; st.step = {}; save(); render(); };
+    document.getElementById('reset').onclick = () => { st.ing = {}; st.step = {}; st.map = {}; save(); render(); };
+    document.getElementById('mapView').onclick = e => {
+      const rb = e.target.closest('.treset'); if (rb) { resetTimer(rb.dataset.n); return; }
+      const tb = e.target.closest('.timer'); if (tb) { toggleTimer(tb); return; }
+      const ib = e.target.closest('[data-tip]'); if (ib) { tipId = tipId === ib.dataset.tip ? null : ib.dataset.tip; render(); return; }
+      const lab = e.target.closest('.mlab[data-i]'); if (lab) { const id = lab.dataset.i; st.ing[id] = !st.ing[id]; save(); render(); return; }
+      const bx = e.target.closest('.mbox[data-b]'); if (bx) { const id = bx.dataset.b; st.map[id] = !st.map[id]; save(); render(); }
+    };
     setupWake(document.getElementById('wake'));
     render();
   }
@@ -308,8 +404,11 @@
   function btn(n) { return document.querySelector(`.timer[data-n="${n}"]`); }
   function resetTimer(n) { const t = timers[n]; if (t) { clearInterval(t.iv); delete timers[n]; } paint(n); }
   function paint(n) {
-    const b = btn(n), t = timers[n]; if (!b) return;
-    const rb = document.querySelector(`.treset[data-n="${n}"]`); if (rb) rb.hidden = !t;
+    document.querySelectorAll(`.timer[data-n="${n}"]`).forEach(b => paint1(n, b));
+    document.querySelectorAll(`.treset[data-n="${n}"]`).forEach(rb => { rb.hidden = !timers[n]; });
+  }
+  function paint1(n, b) {
+    const t = timers[n];
     b.classList.remove('run', 'ring');
     if (!t) { b.textContent = '⏱ ' + fmtTime(+b.dataset.t); return; }
     if (t.ringing) { b.classList.add('ring'); b.textContent = '⏰ Done, tap to stop'; return; }
