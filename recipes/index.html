@@ -27,7 +27,8 @@
 
   header { background: var(--head); color: var(--head-ink); padding: 1rem 1.1rem 1.6rem; }
   .topbar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; max-width: 760px; margin: 0 auto .9rem; }
-  .topbar a { color: var(--gold); text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+  .topbar a { color: var(--gold); text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--gold); border-radius: 999px; padding: .3rem .8rem; }
+  .topbar a:hover { background: var(--gold); color: var(--head); }
   .icon-btn { background: transparent; border: 1px solid rgba(236,229,214,.3); color: var(--head-ink); border-radius: 999px; padding: .3rem .7rem; font-family: 'IBM Plex Mono', monospace; font-size: .75rem; cursor: pointer; }
   .hero { max-width: 760px; margin: 0 auto; }
   .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 .5rem; }
@@ -129,7 +130,7 @@
 <body>
 <header>
   <div class="topbar">
-    <a href="#" id="homeLink">Recipes</a>
+    <a href="#" id="homeLink">← All Recipes</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark mode">Dark</button>
   </div>
   <div class="hero" id="hero"></div>
