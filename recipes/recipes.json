@@ -851,5 +851,494 @@
         ]
       ]
     }
+  },
+  {
+    "slug": "mascarpone-whipped-cream",
+    "title": "Mascarpone Whipped Cream Frosting",
+    "tagline": "Light, eggless, gelatin free cream frosting. Half batch (about 2.5 cups), enough to frost the top and sides of a 10 × 8 inch sheet cake.",
+    "servings": 1,
+    "servingLabel": "half batch",
+    "time": "15 minutes",
+    "tags": [
+      "frosting",
+      "eggless",
+      "Vyāsa Puja"
+    ],
+    "ingredients": [
+      {
+        "id": "cream",
+        "name": "heavy cream, cold",
+        "short": "cold heavy cream",
+        "qty": 296,
+        "unit": "ml"
+      },
+      {
+        "id": "masc",
+        "name": "mascarpone, cold",
+        "short": "mascarpone",
+        "qty": 113,
+        "unit": "g"
+      },
+      {
+        "id": "psugar",
+        "name": "powdered sugar",
+        "short": "powdered sugar",
+        "qty": 50,
+        "unit": "g",
+        "density": 0.56
+      },
+      {
+        "id": "vanilla",
+        "name": "vanilla extract",
+        "short": "vanilla",
+        "qty": 0.75,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Chill the tools",
+        "text": [
+          "Put the bowl and whisk in the freezer for 10 minutes.",
+          "Keep the cream and mascarpone in the fridge until you use them."
+        ],
+        "timer": 600
+      },
+      {
+        "title": "Beat the base",
+        "text": [
+          "Beat {i:masc}, {i:psugar} and {i:vanilla} until smooth."
+        ]
+      },
+      {
+        "title": "Whip",
+        "text": [
+          "Pour in {i:cream}.",
+          "Whip to stiff peaks.",
+          "Stop as soon as it holds; overwhipping turns it grainy."
+        ]
+      },
+      {
+        "title": "Use",
+        "text": [
+          "Frost the top and sides of a fully cooled cake right away.",
+          "For a 12 × 10 inch cake, make 1.5×.",
+          "It holds well chilled."
+        ]
+      }
+    ],
+    "notes": [
+      "One 8 oz tub of mascarpone makes two half batches.",
+      "Backup: cream cheese frosting (8 oz block cream cheese, 1 stick softened butter, 2 tsp vanilla, 1.5 cups powdered sugar). Use full fat block cream cheese; some light or whipped tubs contain gelatin."
+    ],
+    "map": {
+      "prep": {
+        "id": "prep",
+        "kind": "prep",
+        "title": "Chill tools",
+        "text": "Bowl and whisk in the freezer; keep the cream and mascarpone in the fridge",
+        "timer": 600,
+        "n": 0,
+        "tip": "Cold bowl, cold cream: whipped cream holds much better and will not turn buttery."
+      },
+      "rows": [
+        "masc",
+        "psugar",
+        "vanilla",
+        "cream"
+      ],
+      "cols": [
+        [
+          {
+            "id": "beat",
+            "kind": "wet",
+            "title": "Beat smooth",
+            "text": "Low, then medium, about 30 sec",
+            "rows": [
+              0,
+              2
+            ],
+            "tip": "Start on low so the sugar does not fly, then medium just until smooth and lump free."
+          }
+        ],
+        [
+          {
+            "id": "whip",
+            "kind": "combine",
+            "title": "Whip",
+            "text": "Pour in cream; whip to stiff peaks",
+            "rows": [
+              0,
+              3
+            ],
+            "tip": "Stiff peak: lift the whisk and the tip stands straight up. Stop right there; overwhipping makes it grainy."
+          }
+        ],
+        [
+          {
+            "id": "use",
+            "kind": "cool",
+            "title": "Frost and chill",
+            "text": "Coat the cold cake right away",
+            "rows": [
+              0,
+              3
+            ],
+            "tip": "Frost straight from the bowl and refrigerate the cake. For a 12 × 10 inch cake, make 1.5×."
+          }
+        ]
+      ]
+    },
+    "tips": [
+      {
+        "title": "Stabilized cream for piped stars",
+        "items": [
+          [
+            "Ratio by mascarpone weight",
+            "Weigh the mascarpone, then use 2.6× that weight in heavy cream, 0.45× in confectioners sugar and about 3% in vanilla. Example: 100 g mascarpone takes 260 g cream, 45 g sugar and 3 g (about ¾ tsp) vanilla."
+          ],
+          [
+            "Beat the base first",
+            "Beat the mascarpone, sugar and vanilla until smooth and lump free before any cream goes in. Lumps of cold mascarpone never smooth out once the cream is added."
+          ],
+          [
+            "Then add cold cream",
+            "Pour in the cream straight from the fridge and whip. Cold fat traps air and holds it; warm cream stays soft."
+          ],
+          [
+            "Do not thin the ratio",
+            "Adding extra cream to stretch it makes soft, slumping stars. The mascarpone is what keeps the ridges crisp, so if you need more, scale everything up together."
+          ]
+        ]
+      },
+      {
+        "title": "Plain base coat",
+        "items": [
+          [
+            "Simple whipped cream",
+            "Use heavy cream with about 10% of its weight in confectioners sugar (100 g cream takes 10 g sugar), whipped to stiff peaks. It spreads smoothly and costs less than the stabilized cream."
+          ],
+          [
+            "Fill the dip first",
+            "If the cake sank in the middle, fill the dip with cream until the top is level, then spread a thin coat over the top and sides. A level base makes the piping sit evenly."
+          ],
+          [
+            "Keep crumbs out",
+            "Brush loose crumbs off the cake before frosting. Keep the spatula on the cream, never touching the cake, so crumbs do not get dragged into the coat."
+          ],
+          [
+            "Freeze before piping",
+            "Freeze the coated cake 10 minutes. A firm surface lets the stars sit on top without sinking or smearing the coat."
+          ]
+        ]
+      },
+      {
+        "title": "Whipping",
+        "items": [
+          [
+            "Chill your tools",
+            "Put the bowl and beaters in the freezer for 10 minutes. Cold metal keeps the cream cold while it whips."
+          ],
+          [
+            "Wide bowl",
+            "With a small amount in a wide bowl, tilt the bowl so the cream pools around the beaters, and start on low so it does not splash. Raise the speed once it thickens."
+          ],
+          [
+            "Know when it is done",
+            "Stop when the peak stands straight up when you lift the beaters, the beaters leave clear tracks, and the surface looks smooth and matte rather than glossy."
+          ],
+          [
+            "Rescue overwhipped cream",
+            "If it turns grainy, fold in 1 to 2 tbsp of liquid cream by hand until smooth again. Do not beat it further; that turns it to butter."
+          ],
+          [
+            "Re-whipping chilled cream",
+            "Cream that has been in the fridge stiffens. Loosen it with a hand whisk only; a mixer will overwhip it in seconds."
+          ]
+        ]
+      },
+      {
+        "title": "Piping",
+        "items": [
+          [
+            "Tip",
+            "Use a closed star tip (1M or 2D style) for rosettes. Closed teeth curl inward and give deeper, sharper ridges than an open star."
+          ],
+          [
+            "Rosettes",
+            "Pipe rosettes about 1.25 inches across, touching each other, starting in the center and spiralling out. Fill any gaps with small single stars so no cake shows."
+          ],
+          [
+            "Fill the bag half full",
+            "A half-full bag is easier to control and your hand does not warm the cream as much. Twist the top closed and squeeze from the top."
+          ],
+          [
+            "Sides",
+            "Pipe a row of small stars along the bottom edge to cover the seam between cake and board."
+          ],
+          [
+            "Clean edges",
+            "Slide parchment strips under the cake edges before frosting, and pull them out after piping. The board stays clean."
+          ]
+        ]
+      },
+      {
+        "title": "Color",
+        "items": [
+          [
+            "Plain white",
+            "White looks clean and keeps the focus on the cake."
+          ],
+          [
+            "Optional saffron accents",
+            "For a few pale saffron stars, tint a small portion of the cream."
+          ],
+          [
+            "Add gel at the end",
+            "Add gel color only in the last seconds of whipping, so you do not have to beat the cream longer to mix it in."
+          ]
+        ]
+      },
+      {
+        "title": "Overnight storage",
+        "items": [
+          [
+            "Chill uncovered first",
+            "Chill the piped cake uncovered for 30 minutes so the stars firm up before anything touches them."
+          ],
+          [
+            "Then tent with foil",
+            "Tent foil over the cake and crimp it to the tray edges, so it does not rest on the stars and the cake does not pick up fridge smells."
+          ],
+          [
+            "Toothpicks hold the foil up",
+            "Push a few toothpicks between the stars to hold the foil off the top. In the morning, cover the small holes with a star or a little cream."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kesar-pista-badam-shrikhand",
+    "title": "Kesar Pista Badam Shrikhand",
+    "tagline": "Saffron, cardamom, pistachio and almond shrikhand from hung Greek yogurt. About 500 g, 4 to 5 small bowls.",
+    "servings": 5,
+    "servingLabel": "small bowls",
+    "time": "20 minutes hands on, plus 8 to 10 hours hanging",
+    "tags": [
+      "dessert",
+      "no bake",
+      "Vyāsa Puja"
+    ],
+    "ingredients": [
+      {
+        "id": "yogurt",
+        "name": "plain whole milk Greek yogurt",
+        "short": "Greek yogurt",
+        "qty": 500,
+        "unit": "g"
+      },
+      {
+        "id": "psugar",
+        "name": "powdered sugar, to taste",
+        "short": "powdered sugar",
+        "qty": 55,
+        "unit": "g",
+        "density": 0.56
+      },
+      {
+        "id": "saffron",
+        "name": "saffron",
+        "short": "saffron",
+        "qty": 15,
+        "unit": "pc",
+        "unitLabel": "strands"
+      },
+      {
+        "id": "milk",
+        "name": "warm milk (saffron soak)",
+        "short": "warm milk",
+        "qty": 15,
+        "unit": "ml"
+      },
+      {
+        "id": "cardamom",
+        "name": "freshly ground cardamom",
+        "short": "cardamom",
+        "qty": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "id": "nutmeg",
+        "name": "nutmeg (optional)",
+        "short": "nutmeg",
+        "qty": 1,
+        "unit": "pinch"
+      },
+      {
+        "id": "pista",
+        "name": "pistachios, slivered or chopped (plus extra for garnish)",
+        "short": "pistachios",
+        "qty": 2,
+        "unit": "tbsp"
+      },
+      {
+        "id": "badam",
+        "name": "almonds, slivered or chopped (plus extra for garnish)",
+        "short": "almonds",
+        "qty": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Hang the yogurt (night before)",
+        "text": [
+          "Line a strainer with cheesecloth over a bowl.",
+          "Add {i:yogurt}.",
+          "Cover and refrigerate overnight."
+        ],
+        "timer": 32400
+      },
+      {
+        "title": "Soak the saffron",
+        "text": [
+          "Soak {i:saffron} in {i:milk} for 20 minutes."
+        ],
+        "timer": 1200
+      },
+      {
+        "title": "Whisk (next morning)",
+        "text": [
+          "Discard the whey.",
+          "Whisk the thick yogurt until silky."
+        ]
+      },
+      {
+        "title": "Flavor",
+        "text": [
+          "Add {i:psugar}, the saffron milk, {i:cardamom} and {i:nutmeg}.",
+          "Stir in half the {i:pista} and {i:badam}.",
+          "Taste and adjust.",
+          "Cover and chill."
+        ]
+      },
+      {
+        "title": "Garnish (to serve)",
+        "text": [
+          "Top with the remaining nuts and a few saffron strands.",
+          "Keep cold until serving."
+        ]
+      }
+    ],
+    "notes": [
+      "Grinding cardamom: add about 1 tsp of the recipe's sugar to the seeds in the mortar or spice grinder. The sugar crystals act as grit, so the seeds grind finer, and they soak up the oils so the powder does not stick or clump.",
+      "Homemade style: use 750 g regular whole milk yogurt and hang it 10 to 12 hours instead.",
+      "Saffron, cardamom and nuts are cheapest at an Indian grocery.",
+      "Lightly toast the garnish nuts the night before."
+    ],
+    "map": {
+      "prep": {
+        "id": "prep",
+        "kind": "prep",
+        "title": "Set up (night before)",
+        "text": "Line a strainer with cheesecloth over a bowl",
+        "tip": "Use a strainer that sits well above the bowl so the whey can drain freely."
+      },
+      "rows": [
+        "yogurt",
+        "saffron",
+        "milk",
+        "psugar",
+        "cardamom",
+        "nutmeg",
+        "pista",
+        "badam"
+      ],
+      "cols": [
+        [
+          {
+            "id": "hang",
+            "kind": "cool",
+            "title": "Hang",
+            "text": "Overnight in the fridge, covered",
+            "rows": [
+              0,
+              0
+            ],
+            "w": 158,
+            "timer": 32400,
+            "n": 0,
+            "tip": "8 to 10 hours. The longer it hangs, the thicker the shrikhand."
+          },
+          {
+            "id": "soak",
+            "kind": "wet",
+            "title": "Soak saffron",
+            "text": "In warm milk, 20 min",
+            "rows": [
+              1,
+              2
+            ],
+            "w": 158,
+            "timer": 1200,
+            "n": 1,
+            "tip": "Crush the strands lightly between your fingers first for deeper color."
+          }
+        ],
+        [
+          {
+            "id": "whisk",
+            "kind": "wet",
+            "title": "Whisk",
+            "text": "Discard whey; whisk silky",
+            "rows": [
+              0,
+              0
+            ],
+            "tip": "Whisk 1 to 2 minutes, or press through a sieve for a perfectly smooth texture."
+          }
+        ],
+        [
+          {
+            "id": "flavor",
+            "kind": "combine",
+            "title": "Flavor",
+            "text": "Fold in sugar, saffron milk, spices and half the nuts; taste",
+            "rows": [
+              0,
+              7
+            ],
+            "tip": "To fold: cut down the middle with a spatula, sweep under, lift and turn the bowl. It keeps the yogurt thick."
+          }
+        ],
+        [
+          {
+            "id": "chill",
+            "kind": "cool",
+            "title": "Chill",
+            "text": "Cover and refrigerate",
+            "rows": [
+              0,
+              7
+            ],
+            "tip": "Overnight chilling lets the saffron and cardamom bloom."
+          }
+        ],
+        [
+          {
+            "id": "garnish",
+            "kind": "prep",
+            "title": "Garnish",
+            "text": "Remaining nuts and a few saffron strands; keep cold",
+            "rows": [
+              0,
+              7
+            ],
+            "tip": "Garnish just before serving so the nuts stay crisp; keep cold."
+          }
+        ]
+      ]
+    }
   }
 ]
