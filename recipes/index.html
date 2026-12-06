@@ -86,7 +86,8 @@
   .timer.ring { background: var(--gold); color: #1A1714; border-color: var(--gold); animation: pulse 1s infinite; }
   @keyframes pulse { 50% { opacity: .6; } }
 
-  .notes { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .4rem 1.1rem; }
+  .notes { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin: 0; padding: .4rem 1.1rem .4rem 2.2rem; }
+  .notes li { padding-left: .2rem; }
   .notes li { margin: .5rem 0; color: var(--ink-soft); }
   .foot { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.6rem; }
   ul.subl { margin: .25rem 0 0; padding-left: 1.1rem; list-style: disc; }
@@ -95,7 +96,7 @@
   .k-prep { --k: #2F8F83; } .k-wet { --k: #3B6FB6; } .k-dry { --k: #C98314; } .k-combine { --k: #7A4FA3; } .k-oven { --k: #D9583F; } .k-cool { --k: #5E7686; }
   .done.k-prep, .done.k-wet, .done.k-dry, .done.k-combine, .done.k-oven, .done.k-cool, .mbox.done, .mlab.done { --k: #3E9B4F; }
   .maphint { color: var(--ink-soft); font-size: .9rem; margin: .2rem 0 .7rem; }
-  .mapscroll { width: min(1240px, calc(100vw - 32px)); margin-left: calc(50% - min(620px, 50vw - 16px)); overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: .4rem; }
+  .mapscroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: .4rem; }
   .mgrid { --lab: 134px; display: grid; row-gap: 6px; width: max-content; }
   @media (max-width: 600px) { .mgrid { --lab: 110px; } .mlab { font-size: .8rem; padding: .35rem .4rem; } }
   .mlab { position: sticky; left: 0; z-index: 2; background: color-mix(in srgb, var(--k) 16%, var(--card)); border: 1px solid color-mix(in srgb, var(--k) 45%, var(--line)); border-left: 6px solid var(--k); border-radius: 8px; padding: .4rem .5rem; font-size: .86rem; line-height: 1.25; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
