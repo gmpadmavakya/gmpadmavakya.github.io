@@ -100,6 +100,7 @@
     color: var(--ink);
     transition: all 0.15s ease;
   }
+  .card + .card { margin-top: 1.25rem; }
   .card:hover {
     border-color: var(--brick);
     transform: translateY(-2px);
@@ -190,6 +191,7 @@
 <header>
   <nav class="topnav">
   <a href="/" class="active">Home</a>
+  <a href="/sadhana/">Sadhana Card</a>
   <a href="/five-star-series/">Five Star Series</a>
 </nav>
   <p class="eyebrow">Guru Mukha Padma Vakya</p>
@@ -199,6 +201,13 @@
 
 <main>
   <p class="desc">A growing collection of lecture archives and transcripts preserving the teachings shared by His Holiness Radhanath Swami Maharaja over the years. Begin with the catalog below.</p>
+
+  <a class="card" href="sadhana/">
+    <p class="card-eyebrow">Daily Practice</p>
+    <h2>Sadhana Card</h2>
+    <p>Log today&rsquo;s japa and sadhana, then send the card to your mentor.</p>
+    <span class="btn">Open Sadhana Card &rarr;</span>
+  </a>
 
   <a class="card" href="five-star-series/">
     <p class="card-eyebrow">Lecture Archive</p>
