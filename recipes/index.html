@@ -120,6 +120,8 @@
   .arr.fat b { width: 18px; height: 38px; }
   .mtip { margin-top: .7rem; background: color-mix(in srgb, var(--k) 14%, var(--card)); border: 1px solid var(--line); border-left: 6px solid var(--k); border-radius: 8px; padding: .6rem .8rem; }
   .mtip strong { display: block; margin-bottom: .1rem; }
+  .tipg h4 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.05rem; margin: 1rem 0 .4rem; color: var(--brick); }
+  .tipg li strong { color: var(--ink); }
   .msg { text-align: center; color: var(--tan); padding: 2rem 0; }
 </style>
 </head>
@@ -280,6 +282,7 @@
       <div id="mapView" hidden></div>
       <div id="listView"><h3>Ingredients <small id="ingCount"></small></h3><ul class="check" id="ing"></ul>
       <h3>Steps <small id="stepCount"></small></h3><ol class="check steps" id="steps"></ol></div>
+      ${r.tips && r.tips.length ? '<h3>Tips for success</h3>' + r.tips.map(g => `<div class="tipg"><h4>${esc(g.title)}</h4><ul class="notes">` + g.items.map(it => `<li><strong>${esc(it[0])}:</strong> ${esc(it[1])}</li>`).join('') + '</ul></div>').join('') : ''}
       ${r.notes && r.notes.length ? '<h3>Notes</h3><ul class="notes">' + r.notes.map(n => `<li>${esc(n)}</li>`).join('') + '</ul>' : ''}
       <div class="foot"><button class="chip" id="reset">Clear checkmarks</button><button class="chip" id="wake">Keep screen on: off</button><a class="chip" href="#" style="text-decoration:none">All recipes</a></div>`;
 
